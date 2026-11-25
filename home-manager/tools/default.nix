@@ -16,6 +16,7 @@ in
   home.packages = with pkgs; [
     bitwarden-desktop
     codex
+    claude-code
     devcontainer
     fuchsia-cursor
     gnumake

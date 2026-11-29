@@ -1,4 +1,5 @@
 {
+  # inputs,
   pkgs,
   hostname,
   username,
@@ -146,6 +147,8 @@
 
   users.users."${username}" = {
     isNormalUser = true;
+    # hermes-agent gateway (systemd user service) をログアウト後も動かすため
+    linger = true;
     extraGroups = [
       "networkmanager"
       "wheel"

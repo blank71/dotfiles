@@ -27,6 +27,9 @@ let
           allowUnfree = true;
         };
       };
+      extraSpecialArgs = {
+        inherit inputs;
+      };
       modules = modules ++ [
         {
           home = {

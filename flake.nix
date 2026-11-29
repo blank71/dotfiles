@@ -8,6 +8,7 @@
     nixos-hardware.url = "github:NixOS/nixos-hardware/master"; # ハードウェア設定のコレクション
     xremap.url = "github:xremap/nix-flake"; # キー設定をいい感じに変更できるツール
     vscode-server.url = "github:nix-community/nixos-vscode-server";
+    hermes-agent.url = "github:NousResearch/hermes-agent";
   };
 
   outputs = inputs: {

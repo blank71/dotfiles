@@ -104,6 +104,20 @@
   # };
 
   systemd.services."gnome-remote-desktop".wantedBy = [ "graphical.target" ];
+
+  # Workaround: GDM 51.2 restricts CreateRemoteDisplay to gnome-headless-session@*,
+  # but gnome-remote-desktop 51.0 (system daemon) has no fix yet (needs >= 51.1).
+  # Remove this once nixpkgs ships gnome-remote-desktop >= 51.1.
+  security.polkit.extraConfig = ''
+    polkit.addRule(function(action, subject) {
+      if (action.id == "org.gnome.displaymanager.displayfactory.manage-user-displays" &&
+          subject.user == "gnome-remote-desktop" &&
+          subject.system_unit == "gnome-remote-desktop.service") {
+        return polkit.Result.YES;
+      }
+    });
+  '';
+
   networking.firewall = {
     enable = true;
     allowedUDPPorts = [ 3389 ];

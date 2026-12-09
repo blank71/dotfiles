@@ -3,10 +3,7 @@
 HOST := $(shell hostname)
 
 update:
-	sudo nix flake update \
-	--extra-experimental-features nix-command \
-	--extra-experimental-features flakes \
-	--flake "/home/bl/dotfiles/"
+	nix flake update --flake "/home/bl/dotfiles/"
 
 # hlab 以外では、hlab に SSH できればビルドを任せ、できなければローカルでビルドする。
 # SSH は実行ユーザーで行うため、nixos-rebuild は sudo ではなく --elevate で起動する。

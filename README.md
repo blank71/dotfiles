@@ -1,21 +1,21 @@
 # x13
 
 ```
-sudo nix flake update --flake "/home/bl/dotfiles/"; \ 
+nix flake update --flake "/home/bl/dotfiles/"; \ 
 sudo nixos-rebuild switch --show-trace --refresh --verbose --upgrade --flake "/home/bl/dotfiles/#x13"
 ```
 
 # hlab
 
 ```
-sudo nix flake update --flake "/home/bl/dotfiles/"; \
+nix flake update --flake "/home/bl/dotfiles/"; \
 sudo nixos-rebuild switch --show-trace --refresh --verbose --upgrade --flake "/home/bl/dotfiles/#hlab"
 ```
 
 # hvm
 
 ```
-sudo nix flake update --flake "/home/bl/dotfiles/"; \ 
+nix flake update --flake "/home/bl/dotfiles/"; \ 
 sudo nixos-rebuild switch --show-trace --refresh --verbose --upgrade --flake "/home/bl/dotfiles/#hvm"
 ```
 

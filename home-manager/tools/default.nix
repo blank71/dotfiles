@@ -34,6 +34,7 @@ in
     zellij
     basex
     go
+    glab
     uv
     nixfmt
     nil

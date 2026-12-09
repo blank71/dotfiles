@@ -15,6 +15,9 @@
       provider = "anthropic";
       default = "claude-sonnet-5-5"; # `hermes model`
     };
+    # Never prompt for shell command approval (same as --yolo). "smart" is the
+    # default; it still asks the user when the aux model is unsure.
+    settings.approvals.mode = "off";
     environmentFiles = [ "${config.home.homeDirectory}/.config/hermes/env" ];
     gateway.enable = true;
   };
@@ -30,6 +33,7 @@
     gnumake
     gnupatch
     gnused
+    glab
     go
     htop
     jq

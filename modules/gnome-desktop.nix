@@ -13,6 +13,7 @@
     gnomeExtensions.kimpanel
     gnomeExtensions.resource-monitor
     gnomeExtensions.runcat
+    gnomeExtensions.tiling-shell
     gnomeExtensions.wallpaper-slideshow
     wl-clipboard
   ];

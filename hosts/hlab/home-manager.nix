@@ -1,9 +1,10 @@
-{
-  pkgs,
-  ...
-}:
+# {
+#   pkgs,
+#   ...
+# }:
 {
   imports = [
+    ../../home-manager/hermes-agent
     ../../home-manager/gui
     # ../../home-manager/neovim
     ../../home-manager/new-nvim

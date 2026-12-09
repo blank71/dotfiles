@@ -50,14 +50,6 @@
       ];
       trusted-users = [ "bl" ];
     };
-    buildMachines = [
-      {
-        hostName = "hlab";
-        system = "x86_64-linux";
-        sshUser = "bl";
-      }
-    ];
-    distributedBuilds = lib.mkIf (hostname == "hlab") true;
   };
 
   nixpkgs.config.allowUnfree = true;

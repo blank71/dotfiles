@@ -2,24 +2,21 @@
 
 ```
 sudo nix flake update --flake "/home/bl/dotfiles/"; \ 
-sudo nixos-rebuild switch --show-trace --refresh --verbose --upgrade --flake "/home/bl/dotfiles/#x13"; \
-nix run home-manager -- switch --flake "/home/bl/dotfiles/#bl@x13"
+sudo nixos-rebuild switch --show-trace --refresh --verbose --upgrade --flake "/home/bl/dotfiles/#x13"
 ```
 
 # hlab
 
 ```
 sudo nix flake update --flake "/home/bl/dotfiles/"; \
-sudo nixos-rebuild switch --show-trace --refresh --verbose --upgrade --flake "/home/bl/dotfiles/#hlab"; \
-nix run home-manager -- switch --flake "/home/bl/dotfiles/#bl@hlab"
+sudo nixos-rebuild switch --show-trace --refresh --verbose --upgrade --flake "/home/bl/dotfiles/#hlab"
 ```
 
 # hvm
 
 ```
 sudo nix flake update --flake "/home/bl/dotfiles/"; \ 
-sudo nixos-rebuild switch --show-trace --refresh --verbose --upgrade --flake "/home/bl/dotfiles/#hvm"; \ 
-nix run home-manager -- switch --flake "/home/bl/dotfiles/#bl@hvm"
+sudo nixos-rebuild switch --show-trace --refresh --verbose --upgrade --flake "/home/bl/dotfiles/#hvm"
 ```
 
 # vim

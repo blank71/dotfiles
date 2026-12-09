@@ -14,10 +14,8 @@ build-nixos-switch:
 build-nixos-boot:
 	sudo nixos-rebuild boot   --show-trace --refresh --verbose --upgrade --flake "/home/bl/dotfiles/#$(HOST)"
 
-build-home-manager:
-	nix run home-manager -- switch --flake "/home/bl/dotfiles/#bl@$(HOST)"
-
-build: build-nixos-switch build-home-manager
+# home-manager は NixOS モジュールとして build-nixos-switch に含まれる
+build: build-nixos-switch
 
 update-build: update build
 

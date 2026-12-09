@@ -44,6 +44,8 @@
         "nix-command"
         "flakes"
       ];
+      # x13 から --build-host でビルドを依頼されるため
+      trusted-users = [ "bl" ];
     };
   };
 

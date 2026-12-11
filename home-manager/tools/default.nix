@@ -19,6 +19,7 @@ in
     claude-code
     devcontainer
     fuchsia-cursor
+    forgejo-cli
     gnumake
     htop
     lazygit

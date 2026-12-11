@@ -28,6 +28,7 @@
     fd
     file
     findutils
+    forgejo-cli
     gawk
     gnugrep
     gnumake

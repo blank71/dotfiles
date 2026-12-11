@@ -37,3 +37,5 @@ clean:
 	nix profile wipe-history --older-than $(KEEP_DAYS)d
 	sudo nix-collect-garbage --delete-older-than $(KEEP_DAYS)d
 	df -h /
+
+.PHONY: update build build-nixos-switch build-nixos-boot update-build vim clean

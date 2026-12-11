@@ -26,9 +26,14 @@ vim:
 	nix-channel --update
 	home-manager switch -f hosts/vim/home.nix --show-trace
 
+# KEEP_DAYS より古い世代を、ユーザー側 → システム側の順に捨ててから、最後に GC を 1 回だけ行う。
+# 現行世代は常に残る。全て捨てるなら `make clean KEEP_DAYS=0`。
+# nix-collect-garbage は root の世代 (system, root の channels) しか消さないため、
+# bl の home-manager / nix profile / nix-env の世代はここで個別に消す必要がある。
+KEEP_DAYS ?= 30
+
 clean:
-	sudo nix store gc
-	sudo nix-collect-garbage -d
-	sudo nix-env --delete-generations old
-	sudo nix-store --gc
-	sudo nix-collect-garbage -d
+	nix run home-manager -- expire-generations "-$(KEEP_DAYS) days"
+	nix profile wipe-history --older-than $(KEEP_DAYS)d
+	sudo nix-collect-garbage --delete-older-than $(KEEP_DAYS)d
+	df -h /

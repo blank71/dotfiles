@@ -1,0 +1,54 @@
+diff --git a/nixd/tools/nixd-attrset-eval.cpp b/nixd/tools/nixd-attrset-eval.cpp
+index 3000632..7369bb9 100644
+--- a/nixd/tools/nixd-attrset-eval.cpp
++++ b/nixd/tools/nixd-attrset-eval.cpp
+@@ -3,6 +3,7 @@
+ #include "nixd/CommandLine/Options.h"
+ #include "nixd/Eval/AttrSetProvider.h"
+ 
++#include <llvm/Config/llvm-config.h>
+ #include <llvm/Support/CommandLine.h>
+ #include <lspserver/Connection.h>
+ #include <nixt/InitEval.h>
+@@ -59,8 +60,14 @@ int main(int Argc, const char *Argv[]) {
+   });
+ 
+   HideUnrelatedOptions(Catogories);
++#if LLVM_VERSION_MAJOR >= 22
++  // LLVM 22 added a `vfs::FileSystem *VFS` parameter before `EnvVar`.
++  ParseCommandLineOptions(Argc, Argv, "nixd nixpkgs evaluator", nullptr, nullptr,
++                          "NIXD_NIXPKGS_EVAL_FLAGS");
++#else
+   ParseCommandLineOptions(Argc, Argv, "nixd nixpkgs evaluator", nullptr,
+                           "NIXD_NIXPKGS_EVAL_FLAGS");
++#endif
+ 
+   if (LitTest) {
+     InputStyle = JSONStreamStyle::LitTest;
+diff --git a/nixd/tools/nixd.cpp b/nixd/tools/nixd.cpp
+index 9417cf4..57e570b 100644
+--- a/nixd/tools/nixd.cpp
++++ b/nixd/tools/nixd.cpp
+@@ -7,6 +7,7 @@
+ #include "nixd/Controller/Controller.h"
+ 
+ #include <llvm/ADT/ArrayRef.h>
++#include <llvm/Config/llvm-config.h>
+ #include <llvm/Support/CommandLine.h>
+ 
+ using namespace lspserver;
+@@ -58,8 +59,14 @@ int main(int argc, char *argv[]) {
+   });
+ 
+   HideUnrelatedOptions(NixdCatogories);
++#if LLVM_VERSION_MAJOR >= 22
++  // LLVM 22 added a `vfs::FileSystem *VFS` parameter before `EnvVar`.
++  ParseCommandLineOptions(argc, argv, "nixd language server", nullptr, nullptr,
++                          "NIXD_FLAGS");
++#else
+   ParseCommandLineOptions(argc, argv, "nixd language server", nullptr,
+                           "NIXD_FLAGS");
++#endif
+ 
+   if (LitTest) {
+     InputStyle = JSONStreamStyle::LitTest;

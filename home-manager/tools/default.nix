@@ -13,6 +13,21 @@ let
   };
 in
 {
+  # nixd 2.9.4 は LLVM 22 で cl::ParseCommandLineOptions に VFS 引数が
+  # 挿入されたことに未対応で、LLVM 23 (nixpkgs の default) ではビルドに失敗する。
+  # LLVM 22 以降でだけ VFS として nullptr を渡すパッチを当てる (LLVM 21 でも動く)。
+  # nixd が LLVM 22+ に対応したら削除する。
+  nixpkgs.overlays = [
+    (final: prev: {
+      nixd = prev.nixd.overrideAttrs (old: {
+        patches = (old.patches or [ ]) ++ [
+          ../../patches/nixd-llvm22-parse-command-line-options.patch
+        ];
+        patchFlags = [ "-p2" ];
+      });
+    })
+  ];
+
   home.packages = with pkgs; [
     bitwarden-desktop
     codex

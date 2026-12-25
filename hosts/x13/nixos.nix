@@ -12,6 +12,7 @@
 
     # ../../modules/mathematica
 
+    ../../modules/firmware-updater-fix.nix
     ../../modules/fonts.nix
     ../../modules/gnome-desktop.nix
     ../../modules/i18n-en.nix
